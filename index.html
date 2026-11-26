@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corona Schools — An Odyssey of Influence (Redesign Concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6E9; --paper:#FFFBF4; --ink:#17122E; --ink2:#2A2350; --red:#D3001B; --red2:#A80015;
+  --sun:#FFC62E; --lilac:#8E86FF; --mint:#C6EE6B; --pink:#FFA3DA; --mute:#5B5679;
+  --r:36px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.display{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:none;line-height:.95;letter-spacing:.2px}
+.serif{font-family:'Fraunces',serif;font-style:italic;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+section{position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1.5px solid rgba(23,18,46,.12);border-radius:99px;padding:7px 16px;font-weight:700;font-size:14px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--red);display:block}
+.pill.mint{background:var(--mint);border-color:transparent}.pill.sun{background:var(--sun);border-color:transparent}
+.h2{font-size:clamp(44px,7vw,96px)}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--mute);max-width:560px}
+
+/* progress + cursor */
+#bar{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,var(--red),var(--sun));z-index:999}
+#cur,#curdot{position:fixed;top:0;left:0;pointer-events:none;z-index:998;border-radius:50%;transform:translate(-50%,-50%)}
+#curdot{width:8px;height:8px;background:var(--red)}
+#cur{width:42px;height:42px;border:2px solid var(--red);display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;transition:width .3s var(--ease),height .3s var(--ease),background .3s,border-color .3s}
+#cur.big{width:84px;height:84px;background:var(--red);border-color:var(--red)}
+#cur.sm{width:20px;height:20px}
+@media(pointer:coarse){#cur,#curdot{display:none}}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:1000;display:flex;pointer-events:none}
+#pre .half{flex:1;background:var(--red);transition:transform 1s var(--ease) .1s}
+#pre .mid{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;transition:opacity .4s}
+#pre .num{font-family:'Anton';font-size:clamp(120px,24vw,320px);line-height:1}
+#pre .cap{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:13px;margin-top:-10px}
+#pre.go .half:first-child{transform:translateY(-101%)}#pre.go .half:last-child{transform:translateY(101%)}
+#pre.go .mid{opacity:0}
+#pre.gone{display:none}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;width:min(1180px,calc(100% - 28px));background:rgba(255,251,244,.86);backdrop-filter:blur(14px);border:1.5px solid rgba(23,18,46,.1);border-radius:99px;padding:8px 8px 8px 22px;display:flex;align-items:center;justify-content:space-between;transition:transform .5s var(--ease)}
+nav.hide{transform:translate(-50%,-140%)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;line-height:1.05}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+nav ul{display:flex;gap:4px;list-style:none}
+nav ul a{display:block;padding:9px 15px;border-radius:99px;font-weight:600;font-size:15px;transition:background .25s}
+nav ul a:hover{background:var(--cream)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border:0;border-radius:99px;padding:15px 18px 15px 26px;font:700 16px 'Figtree';cursor:pointer;box-shadow:0 5px 0 var(--red2);transition:transform .2s,box-shadow .2s;will-change:transform}
+.btn:active{transform:translateY(4px)!important;box-shadow:0 1px 0 var(--red2)}
+.btn .dot{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:var(--ink);transition:transform .4s var(--ease)}
+.btn:hover .dot{transform:rotate(45deg) scale(1.1)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
+.btn.dark{background:var(--ink);box-shadow:0 5px 0 #000}
+.btn.sm{padding:9px 10px 9px 20px;font-size:15px}.btn.sm .dot{width:30px;height:30px}
+@media(max-width:900px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:96px 14px 0}
+.hero-bg{position:absolute;inset:0;z-index:-3;background:var(--red2)}
+.hero-bg i{position:absolute;inset:-4%;background-size:cover;background-position:center;animation:kb 28s ease-in-out infinite alternate}
+.hero-bg i:nth-child(2){opacity:0;animation:bgx 16s ease-in-out infinite,kb 28s ease-in-out infinite alternate}
+@keyframes bgx{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
+@keyframes kb{to{transform:scale(1.1) translate(-1.5%,1%)}}
+.hero-ov{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(211,0,27,.48) 0%,rgba(200,0,24,.40) 50%,rgba(120,0,16,.75) 100%)}
+.hero-card{position:relative;background:var(--red);border-radius:56px;color:#fff;overflow:hidden;padding:110px 20px 0;text-align:center;isolation:isolate}
+.hero-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;z-index:-1;mask-image:radial-gradient(circle at 50% 40%,#000 20%,transparent 75%)}
+.glow{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(110px);opacity:.5;z-index:-1;pointer-events:none}
+.badge{display:inline-flex;background:var(--mint);color:var(--ink);font-weight:800;font-size:14px;padding:9px 18px;border-radius:99px;transform:rotate(-3deg);margin-bottom:26px}
+.hero h1{font-size:clamp(70px,13.5vw,210px);position:relative;z-index:2}
+.hero h1 .ln{display:block;overflow:hidden;padding:.04em 0}
+.hero h1 .ln span{display:inline-block;transform:translateY(110%)}
+.go .hero h1 .ln span{transform:none;transition:transform 1.1s var(--ease)}
+.go .hero h1 .ln:nth-child(2) span{transition-delay:.12s}
+.hl{color:var(--sun)}
+.tag{display:inline-block;background:var(--pink);color:var(--ink);padding:.02em .22em;border-radius:.2em;transform:rotate(-2.5deg);margin-right:.1em}
+.rot{display:inline-block;color:var(--lilac);position:relative}
+.hero p.sub{max-width:640px;margin:26px auto 34px;font-size:clamp(17px,1.7vw,21px);color:rgba(255,255,255,.75);position:relative;z-index:2}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.trust{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:34px 0 0;font-size:14px;font-weight:600;color:rgba(255,255,255,.75);position:relative;z-index:2}
+.trust span:before{content:"✦";color:var(--sun);margin-right:8px}
+.masc{position:absolute;z-index:1;will-change:transform}
+.masc svg{width:100%;height:auto;overflow:visible;display:block}
+.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-18px) rotate(4deg)}}
+.arches{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin-top:70px;padding:0 20px;position:relative;z-index:2}
+.arch{width:clamp(80px,13vw,180px);border-radius:999px 999px 0 0;overflow:hidden;position:relative;transform:translateY(120%);opacity:0;transition:transform 1.2s var(--ease),opacity 1s}
+.go .arch{transform:none;opacity:1}
+.arch:nth-child(1){height:230px;background:var(--sun);transition-delay:.5s}.arch:nth-child(2){height:300px;background:#3fc1d9;transition-delay:.6s}.arch:nth-child(3){height:250px;background:#8c4f8f;transition-delay:.7s}.arch:nth-child(4){height:320px;background:var(--pink);transition-delay:.8s}.arch:nth-child(5){height:260px;background:var(--mint);transition-delay:.9s}.arch:nth-child(6){height:215px;background:var(--lilac);transition-delay:1s}
+.arch img,.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch .emo,.photo .emo{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;opacity:.55}
+.arch:hover{transform:translateY(-14px)!important;transition-duration:.4s;transition-delay:0s}
+@media(max-width:700px){.arch:nth-child(n+5){display:none}}
+
+/* ribbon */
+.ribbon{background:var(--sun);color:var(--ink);transform:rotate(-2deg) scale(1.04);margin:-34px 0 0;position:relative;z-index:5;overflow:hidden;padding:20px 0;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.track{display:flex;gap:44px;width:max-content;animation:mq 28s linear infinite;font-weight:800;font-size:clamp(20px,2.4vw,30px);white-space:nowrap}
+.track span{display:flex;align-items:center;gap:44px}.track span:after{content:"";width:18px;height:18px;border-radius:50%;background:var(--red);display:block}
+.ribbon:hover .track,.mq:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reveals */
+.rv{opacity:0;transform:translateY(46px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.sp .w>span{display:inline-block;transform:translateY(105%) rotate(4deg);transition:transform .9s var(--ease)}
+.sp.in .w>span{transform:none}
+
+/* stats */
+.stats{padding:150px 0 80px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{border-radius:var(--r);padding:34px;position:relative;overflow:hidden;transition:transform .4s var(--ease)}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out}
+.s1{grid-column:span 7;background:var(--red);color:#fff;min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.s2{grid-column:span 5;background:var(--mint)}
+.s3{grid-column:span 4;background:var(--lilac)}
+.s4{grid-column:span 4;background:var(--sun)}
+.s5{grid-column:span 4;background:var(--pink)}
+.big{font-family:'Anton';line-height:.9;font-size:clamp(70px,9vw,140px)}
+.s1 .big{font-size:clamp(120px,19vw,300px)}
+.card p{font-weight:600;font-size:18px;max-width:30ch}
+.ring{position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;border:2px dashed rgba(255,255,255,.4);animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.s1,.s2,.s3,.s4,.s5{grid-column:span 12}}
+
+/* promises stack */
+.prom{padding:80px 0 120px}
+.prom-grid{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:start}
+.prom-left{position:sticky;top:130px}
+.stack{display:flex;flex-direction:column;gap:30px}
+.pc{position:sticky;border-radius:44px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;min-height:380px;transform-origin:50% 0;transition:filter .3s}
+.pc:nth-child(1){top:120px;background:var(--mint)}.pc:nth-child(2){top:150px;background:var(--sun)}.pc:nth-child(3){top:180px;background:var(--lilac)}.pc:nth-child(4){top:210px;background:var(--pink)}
+.pc .n{font-family:'Anton';font-size:90px;line-height:1}
+.pc h3{font-size:clamp(28px,3vw,40px);line-height:1.05;margin:6px 0 14px;font-weight:800}
+.pc p{font-size:17px;margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:var(--paper);padding:6px 14px;border-radius:99px;font-weight:700;font-size:13px}
+.photo{position:relative;border-radius:999px 999px 28px 28px;overflow:hidden;background:rgba(255,255,255,.35);aspect-ratio:4/5;width:100%}
+@media(max-width:900px){.prom-grid{grid-template-columns:1fr}.prom-left{position:static}.pc{grid-template-columns:1fr;position:relative!important;top:auto!important}.photo{max-width:260px}}
+
+/* journey */
+.jr{height:420vh;background:var(--ink);color:#fff;border-radius:56px;margin:0 14px}
+.jr-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.jr-head{padding:0 6vw;margin-bottom:34px}
+.jr-head .h2{font-size:clamp(44px,6vw,86px)}
+.jr-track{display:flex;gap:26px;padding:0 6vw;will-change:transform}
+.jp{flex:0 0 min(480px,80vw);border-radius:40px;padding:34px;color:var(--ink);position:relative;min-height:380px;display:flex;flex-direction:column;justify-content:space-between}
+.jp .yr{font-family:'Anton';font-size:84px;line-height:1}
+.jp h3{font-size:30px;font-weight:800;line-height:1.1;margin:6px 0 10px}
+.jp p{font-size:16.5px;max-width:36ch}
+.jp .photo{aspect-ratio:auto;height:150px;border-radius:24px;margin-top:20px}
+.jpath{margin:34px 6vw 0;height:8px;border-radius:9px;background:rgba(255,255,255,.12);position:relative}
+.jfill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--red),var(--sun));border-radius:9px}
+.jwalker{position:absolute;top:-34px;left:0;width:56px;transform:translateX(-50%)}
+.jhint{padding:0 6vw;margin-top:46px;font-size:14px;color:rgba(255,255,255,.55);font-weight:600}
+
+/* campus */
+.campus{padding:150px 0 100px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tab{border:1.5px solid rgba(23,18,46,.15);background:var(--paper);padding:11px 22px;border-radius:99px;font:700 15px 'Figtree';cursor:pointer;transition:all .3s var(--ease)}
+.tab:hover{transform:translateY(-3px)}.tab.on{background:var(--red);color:#fff;border-color:var(--red)}
+.cmap{display:grid;grid-template-columns:5fr 6fr;gap:28px;align-items:start}
+.clist{display:flex;flex-direction:column;gap:14px}
+.cc{display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;background:var(--paper);border-radius:28px;padding:14px;border:1.5px solid transparent;cursor:pointer;transition:all .4s var(--ease)}
+.cc .photo{aspect-ratio:1;border-radius:20px;background:var(--sun)}
+.cc h4{font-size:19px;font-weight:800}.cc small{color:var(--red);font-weight:700}.cc p{font-size:14px;color:var(--mute);line-height:1.35;margin-top:3px}
+.cc .go{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.cc:hover,.cc.hot{border-color:var(--red);transform:translateX(10px)}
+.cc:hover .go,.cc.hot .go{background:var(--red);transform:rotate(-45deg)}
+.cc.off{display:none}
+.mapbox{position:sticky;top:110px;border-radius:44px;background:#CFEFF5;aspect-ratio:1/1;overflow:hidden}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{cursor:pointer}.pin .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s infinite;opacity:.5}
+@keyframes pulse{to{transform:scale(3.2);opacity:0}}
+.pin .head{transition:transform .5s var(--ease);transform-box:fill-box;transform-origin:50% 100%}
+.pin.on .head,.pin:hover .head{transform:scale(1.5) translateY(-4px)}
+.pin text{font:800 14px Figtree;fill:var(--ink)}
+.pin.dim{opacity:.25}
+@media(max-width:900px){.cmap{grid-template-columns:1fr}.mapbox{position:relative;top:0}}
+
+/* achievers */
+.ach{background:var(--red);color:#fff;border-radius:56px;margin:0 14px;padding:120px 0;overflow:hidden}
+.ach .h2 .hl{color:var(--sun)}
+.acards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px;perspective:1200px}
+.ac{background:var(--paper);color:var(--ink);border-radius:36px;padding:34px 30px 30px;position:relative;min-height:340px}
+.ac:before{content:"";position:absolute;top:-1px;left:0;right:0;height:14px;background:var(--sun);border-radius:36px 36px 0 0}
+.ac .k{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.ac .big{color:var(--red);margin:14px 0 6px;font-size:clamp(90px,10vw,150px)}
+.ac .cap{font-weight:600;color:var(--mute)}
+.ac .bars{display:flex;gap:5px;margin-top:24px;height:46px;align-items:flex-end}
+.ac .bars i{flex:1;background:var(--sun);border-radius:6px;height:0;transition:height 1s var(--ease)}
+.ac.in .bars i{height:var(--h)}
+.ms{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+.ms div{flex:1;min-width:230px;border:1.5px solid rgba(255,255,255,.3);border-radius:28px;padding:24px 28px;display:flex;align-items:center;gap:18px}
+.ms b{font-family:'Anton';font-size:60px;font-weight:400;line-height:1}
+.ms span{font-weight:700}
+@media(max-width:900px){.acards{grid-template-columns:1fr}}
+
+/* beyond */
+.beyond{padding:140px 0 80px;overflow:hidden}
+.mqrow{overflow:hidden;margin:14px 0;padding:6px 0}
+.mq .track{animation-duration:40s;gap:14px;font-size:20px}
+.mq.rev .track{animation-direction:reverse}
+.chip{display:inline-block;padding:16px 28px;border-radius:99px;font-weight:800;font-size:20px;cursor:default;transition:transform .35s var(--ease)}
+.chip:hover{transform:scale(1.18) rotate(-4deg)}
+.mq .track span:after{display:none}.mq .track span{gap:14px}
+.rugby{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.rugby .card{min-height:300px}
+@media(max-width:800px){.rugby{grid-template-columns:1fr}}
+
+/* partners */
+.partners{padding:60px 0 120px}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px}
+.lg{background:var(--paper);border-radius:28px;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:14px;font-weight:800;font-size:15px;line-height:1.15;transition:transform .5s var(--ease),background .3s,color .3s;border:1.5px solid rgba(23,18,46,.08)}
+.lg b{display:block;font-family:'Anton';font-size:30px;font-weight:400;margin-bottom:4px;color:var(--red)}
+.lg:hover{transform:translateY(-12px) rotate(-3deg);background:var(--ink);color:#fff}
+@media(max-width:900px){.logos{grid-template-columns:repeat(3,1fr)}}
+
+/* stories */
+.stories{background:var(--lilac);border-radius:56px;margin:0 14px;padding:110px 0;overflow:hidden}
+.stories .head{justify-content:center;text-align:center}
+.notes{display:flex;gap:26px;padding:20px 6vw 40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.notes::-webkit-scrollbar{display:none}
+.note{flex:0 0 min(330px,78vw);scroll-snap-align:center;background:var(--paper);border-radius:30px;padding:26px;position:relative;box-shadow:0 20px 40px rgba(23,18,46,.15);transition:transform .5s var(--ease)}
+.note:nth-child(odd){transform:rotate(-2deg)}.note:nth-child(even){transform:rotate(2deg) translateY(16px)}
+.note:hover{transform:rotate(0) translateY(-10px) scale(1.03)}
+.note:before{content:"";position:absolute;top:-14px;left:50%;width:100px;height:28px;margin-left:-50px;background:var(--c,var(--pink));border-radius:4px;transform:rotate(-2deg)}
+.vid{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:var(--ink);margin-bottom:18px}
+.vid .ph{position:absolute;inset:0;background:linear-gradient(135deg,var(--c,var(--pink)),var(--ink));opacity:.8}
+.play{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .4s var(--ease)}
+.play:after{content:"";border-left:20px solid var(--red);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.note:hover .play{transform:scale(1.2)}
+.note h4{font-size:20px;line-height:1.2;font-weight:800}
+.note small{color:var(--mute);font-weight:600}
+.press{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:50px;font-family:'Anton';font-size:34px;color:rgba(23,18,46,.55)}
+.press span{transition:color .3s,transform .3s}.press span:hover{color:var(--ink);transform:scale(1.1)}
+
+/* news */
+.news{padding:140px 0 60px}
+.ng{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.nc{background:var(--paper);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease)}
+.nc:hover{transform:translateY(-12px)}
+.nc .photo{border-radius:0;aspect-ratio:4/3;background:var(--c)}
+.nc div.b{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.nc .t{background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 12px;border-radius:99px;align-self:flex-start}
+.nc h4{font-size:19px;line-height:1.2;font-weight:800}
+.nc p{font-size:14px;color:var(--mute)}.nc time{margin-top:auto;font-size:13px;font-weight:700;color:var(--red)}
+@media(max-width:1000px){.ng{grid-template-columns:1fr 1fr}}@media(max-width:560px){.ng{grid-template-columns:1fr}}
+
+/* admissions */
+.adm{background:var(--ink);color:#fff;border-radius:56px;margin:80px 14px 0;padding:110px 0;position:relative;overflow:hidden}
+.adm-g{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.steps{margin-top:38px;display:flex;flex-direction:column;gap:22px}
+.st{display:flex;gap:18px;align-items:flex-start}
+.st b{flex:0 0 58px;height:58px;border-radius:18px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-family:'Anton';font-size:30px;font-weight:400;transform:rotate(-6deg);transition:transform .4s var(--ease)}
+.st:hover b{transform:rotate(6deg) scale(1.12)}
+.st h4{font-size:22px;font-weight:800}.st p{color:rgba(255,255,255,.7)}
+.form{background:var(--cream);color:var(--ink);border-radius:40px;padding:38px;position:relative}
+.form h3{font-size:34px;font-weight:800;margin-bottom:4px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}.f.full{grid-column:1/-1}
+.f input,.f select,.f textarea{font:500 16px 'Figtree';padding:15px 18px;border-radius:16px;border:2px solid transparent;background:#fff;outline:0;transition:border-color .25s,transform .25s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--red);transform:translateY(-2px)}
+.form .btn{margin-top:20px;width:100%;justify-content:space-between}
+.ok{position:absolute;inset:0;background:var(--mint);border-radius:40px;display:grid;place-items:center;text-align:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .5s}
+.ok.show{opacity:1;pointer-events:auto}
+.ok .display{font-size:64px;margin-bottom:10px}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:200}
+@media(max-width:900px){.adm-g{grid-template-columns:1fr}.fr{grid-template-columns:1fr}}
+
+/* footer */
+footer{padding:100px 0 0;position:relative;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:40px}
+footer h5{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+footer li{list-style:none;margin-bottom:10px;font-weight:600}
+footer li a{background:linear-gradient(var(--red),var(--red)) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease)}footer li a:hover{background-size:100% 2px}
+.soc{display:flex;gap:10px;margin-top:18px}.soc a{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;transition:transform .4s var(--ease),background .3s}.soc a:hover{background:var(--red);transform:translateY(-6px) rotate(10deg)}
+.bigword{font-family:'Anton';font-size:27.5vw;line-height:.78;color:var(--red);text-align:center;margin-top:60px;position:relative;user-select:none;white-space:nowrap}
+.fm{display:flex;justify-content:center;gap:5vw;margin-bottom:-2.2vw;position:relative;z-index:2}
+.fm .masc{position:relative;width:clamp(60px,9vw,130px)}
+.copy{display:flex;justify-content:space-between;padding:26px 0;border-top:1.5px solid rgba(23,18,46,.12);margin-top:60px;font-size:14px;color:var(--mute);gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}
+.concept{position:fixed;left:16px;bottom:16px;z-index:80;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:9px 16px;border-radius:99px;display:flex;gap:8px;align-items:center}
+.concept i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse2 1.6s infinite}@keyframes pulse2{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.sp .w>span{opacity:1;transform:none}}
+</style>
+</head>
+<body class="loading">
+
+<div id="bar"></div><div id="curdot"></div><div id="cur"></div>
+<div class="concept"><i></i>Redesign concept · Corona Schools</div>
+
+<!-- PRELOADER -->
+<div id="pre"><div class="half"></div><div class="half"></div>
+  <div class="mid"><div><div class="num" id="pn">0</div><div class="cap">years of influence</div></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="logo">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#D3001B" stroke-width="2.5"/><path d="M21 8c3 4 6 7 3 12-1 2-3 3-3 5 4-1 7-4 7-8 3 4 2 11-4 14-6 3-13-1-12-8 .5-4 4-5 5-9 1 2 1 4 3 5-1-4 0-7 1-11z" fill="#D3001B"/></svg>
+    <span>Corona Schools<small>Trust Council</small></span>
+  </a>
+  <ul><li><a href="#why">Why Corona</a></li><li><a href="#journey">Journey</a></li><li><a href="#campus">Campuses</a></li><li><a href="#results">Results</a></li><li><a href="#stories">Stories</a></li><li><a href="#news">News</a></li></ul>
+  <a href="#admissions" class="btn sm" data-mag>Admissions <span class="dot">↗</span></a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-card" id="heroCard">
+    <div class="hero-bg"><i style="background-image:url('https://i0.wp.com/coronaschools.org/wp-content/uploads/2025/07/MTL_2280-scaled.jpg?w=1920&ssl=1'),url('https://i0.wp.com/coronaschools.org/wp-content/uploads/2025/07/MTL_2280-scaled.jpg?fit=400%2C300&ssl=1')"></i><i style="background-image:url('https://i0.wp.com/coronaschools.org/wp-content/uploads/2024/10/Corona-school-Lekki-New-pictures-23-scaled.webp?resize=1024%2C683&ssl=1')"></i></div>
+    <div class="hero-ov"></div>
+    <div class="glow" style="background:var(--sun);left:-200px;top:-100px;opacity:.25"></div>
+    <div class="glow" style="background:var(--lilac);right:-220px;bottom:80px;opacity:.35"></div>
+
+    <div class="masc float" data-par="30" style="left:6%;top:150px;width:clamp(70px,9vw,130px)" data-m="flame" data-c="#FFC62E"></div>
+    <div class="masc float" data-par="-24" style="right:7%;top:130px;width:clamp(70px,9vw,130px);animation-delay:-2s" data-m="arch" data-c="#FFA3DA"></div>
+    <div class="masc float" data-par="18" style="left:12%;top:52%;width:clamp(50px,6vw,90px);animation-delay:-4s" data-m="sq" data-c="#C6EE6B"></div>
+    <div class="masc float" data-par="-34" style="right:12%;top:50%;width:clamp(50px,6vw,90px);animation-delay:-1s" data-m="dome" data-c="#8E86FF"></div>
+
+    <span class="badge">Admissions 2026/27 · Year 7–11 now open</span>
+    <h1 class="display">
+      <span class="ln"><span>An <span class="tag">odyssey</span></span></span>
+      <span class="ln"><span>of <span class="hl">influence</span><span class="hl">.</span></span></span>
+    </h1>
+    <p class="sub">Seventy years of raising Nigeria's leaders across <b>8 schools</b> in Lagos and Ogun — where every child is known, challenged and sent out to lead.</p>
+    <div class="cta-row">
+      <a href="#admissions" class="btn" data-mag>Book a visit <span class="dot">↗</span></a>
+      <a href="#campus" class="btn ghost" data-mag>Find a campus <span class="dot">→</span></a>
+    </div>
+    <div class="trust"><span>NEASC-accredited Agbara</span><span>IPC &amp; Cambridge aligned</span><span>Microsoft Showcase Schools</span></div>
+    <div class="arches">
+      <div class="arch"><img src="img/hero-1.jpg" alt="" onerror="this.remove()"><span class="emo">🔬</span></div>
+      <div class="arch"><img src="img/hero-2.jpg" alt="" onerror="this.remove()"><span class="emo">🎨</span></div>
+      <div class="arch"><img src="img/hero-3.jpg" alt="" onerror="this.remove()"><span class="emo">🥁</span></div>
+      <div class="arch"><img src="img/hero-4.jpg" alt="" onerror="this.remove()"><span class="emo">📚</span></div>
+      <div class="arch"><img src="img/hero-5.jpg" alt="" onerror="this.remove()"><span class="emo">🏉</span></div>
+      <div class="arch"><img src="img/hero-6.jpg" alt="" onerror="this.remove()"><span class="emo">🤖</span></div>
+    </div>
+  </div>
+</header>
+<div class="ribbon"><div class="track" id="rib"></div></div>
+
+<!-- STATS -->
+<section class="stats" id="why">
+  <div class="wrap">
+    <div class="head"><div><span class="pill rv"><i></i>Why families choose Corona</span>
+      <h2 class="display h2 sp" style="margin-top:18px">Seven decades.<br><span style="color:var(--red)">Zero shortcuts.</span></h2></div>
+      <p class="lead rv">Numbers that took 70 years to earn — and still counting. Every one of them started with a child on a first day.</p></div>
+    <div class="bento">
+      <div class="card s1 tilt rv"><div class="ring"></div>
+        <div class="big"><span data-count="70">0</span>+</div><p>Years of existence, building leaders of tomorrow with sound values that last.</p></div>
+      <div class="card s2 tilt rv"><div class="big" data-count="8">0</div><p>Schools represented by over 35,000+ students since inception.</p></div>
+      <div class="card s3 tilt rv"><div class="big"><span data-count="15">0</span>%</div><p>International students — with alumni excelling globally.</p></div>
+      <div class="card s4 tilt rv"><div class="big"><span data-count="700">0</span>+</div><p>Academic and non-academic staff who know your child by name.</p></div>
+      <div class="card s5 tilt rv"><div class="big"><span data-count="35">0</span>k+</div><p>Alumni — Nigeria's most influential network, still growing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="prom">
+  <div class="wrap prom-grid">
+    <div class="prom-left">
+      <span class="pill rv"><i></i>The Corona standard</span>
+      <h2 class="display h2 sp" style="margin:18px 0 22px">World-class,<br><span style="color:var(--red)">in every room.</span></h2>
+      <p class="lead rv" style="margin-bottom:30px">Curriculum, teaching, staff, libraries, technology, infrastructure — world-class in every facet of how we operate.</p>
+      <a href="#admissions" class="btn rv" data-mag>Book a visit <span class="dot">↗</span></a>
+    </div>
+    <div class="stack" id="stack">
+      <div class="pc"><div><div class="n">01</div><h3>Nursery that follows the child</h3><p>We operate the Montessori method, supporting each pupil's learning across every curriculum area.</p><div class="chips"><span>Montessori</span><span>Early Years</span></div></div><div class="photo"><img src="img/promise-1.jpg" alt="" onerror="this.remove()"><span class="emo">🧸</span></div></div>
+      <div class="pc"><div><div class="n">02</div><h3>Primary, aligned to the world</h3><p>A blend of Nigerian and international curricula, carefully aligned with the International Primary Curriculum (IPC).</p><div class="chips"><span>IPC</span><span>Nigerian + International</span></div></div><div class="photo"><img src="img/promise-2.jpg" alt="" onerror="this.remove()"><span class="emo">📖</span></div></div>
+      <div class="pc"><div><div class="n">03</div><h3>Secondary built for top universities</h3><p>Nigerian and British curricula that equip students for entry to leading advanced-level undergraduate programmes worldwide.</p><div class="chips"><span>NEASC accredited</span><span>British curriculum</span></div></div><div class="photo"><img src="img/promise-3.jpg" alt="" onerror="this.remove()"><span class="emo">🎓</span></div></div>
+      <div class="pc"><div><div class="n">04</div><h3>Recognised, award-winning</h3><p>Only secondary students in Nigeria to pass the ACCA foundation level. British Council Community Initiative Award 2019 for a student-led borehole project.</p><div class="chips"><span>ACCA</span><span>British Council Award</span></div></div><div class="photo"><img src="img/promise-4.jpg" alt="" onerror="this.remove()"><span class="emo">🏅</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY (horizontal pinned) -->
+<section class="jr" id="journey">
+  <div class="jr-stick">
+    <div class="jr-head"><span class="pill sun">Scroll the odyssey</span><h2 class="display h2" style="margin-top:14px">From first day <span style="color:var(--sun)">to first-class.</span></h2></div>
+    <div class="jr-track" id="jtrack">
+      <div class="jp" style="background:var(--mint)"><div><div class="yr">Ages 2–5</div><h3>Early Years</h3><p>Montessori-led play, curiosity and confidence. The foundation every Corona leader stands on.</p></div><div class="photo"><img src="img/j-1.jpg" alt="" onerror="this.remove()"><span class="emo">🧩</span></div></div>
+      <div class="jp" style="background:var(--sun)"><div><div class="yr">Primary</div><h3>Learning with purpose</h3><p>IPC-aligned, hands-on, and rich in music, sport, language and STEAM from day one.</p></div><div class="photo"><img src="img/j-2.jpg" alt="" onerror="this.remove()"><span class="emo">🔭</span></div></div>
+      <div class="jp" style="background:var(--pink)"><div><div class="yr">Year 7–11</div><h3>Secondary &amp; character</h3><p>Nigerian and British curricula, boarding and day, public speaking, Model UN, robotics and leadership.</p></div><div class="photo"><img src="img/j-3.jpg" alt="" onerror="this.remove()"><span class="emo">🧪</span></div></div>
+      <div class="jp" style="background:var(--lilac)"><div><div class="yr">Beyond</div><h3>Out into the world</h3><p>UTME, SAT, IELTS and top global universities. Then 35,000+ alumni who open doors behind them.</p></div><div class="photo"><img src="img/j-4.jpg" alt="" onerror="this.remove()"><span class="emo">🌍</span></div></div>
+      <div class="jp" style="background:var(--red);color:#fff"><div><div class="yr">Your child</div><h3>Is next.</h3><p>Entrance examination registration for Boarding &amp; Day School 2026/27 is ongoing.</p></div><a href="#admissions" class="btn dark" style="align-self:flex-start;margin-top:20px" data-mag>Join the success <span class="dot">↗</span></a></div>
+    </div>
+    <div class="jpath"><div class="jfill" id="jfill"></div>
+      <div class="jwalker" id="jwalk"><div class="masc" style="position:relative;width:56px" data-m="flame" data-c="#FFC62E"></div></div></div>
+    <div class="jhint">↓ keep scrolling to walk the path</div>
+  </div>
+</section>
+
+<!-- CAMPUS -->
+<section class="campus" id="campus">
+  <div class="wrap">
+    <div class="head"><div><span class="pill mint rv"><i></i>Find a Corona school near you</span>
+      <h2 class="display h2 sp" style="margin-top:18px">Eight schools.<br><span style="color:var(--red)">One standard.</span></h2></div>
+      <p class="lead rv">Across Lagos and Ogun State, each campus carries the same commitment to academic excellence and character.</p></div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-f="all">All locations</button><button class="tab" data-f="gbagada">Gbagada</button><button class="tab" data-f="ikoyi">Ikoyi</button><button class="tab" data-f="lekki">Lekki</button><button class="tab" data-f="vi">Victoria Island</button><button class="tab" data-f="agbara">Agbara</button>
+    </div>
+    <div class="cmap">
+      <div class="clist" id="clist">
+        <div class="cc" data-k="gbagada"><div class="photo" style="background:var(--sun)"><img src="img/c-gbagada.jpg" alt="" onerror="this.remove()"><span class="emo">🏫</span></div><div><h4>Corona School Gbagada</h4><small>Gbagada, Lagos</small><p>Early Years to Primary. Foremost tag-rugby school in Lagos State.</p></div><span class="go">→</span></div>
+        <div class="cc" data-k="ikoyi"><div class="photo" style="background:var(--lilac)"><img src="img/c-ikoyi.jpg" alt="" onerror="this.remove()"><span class="emo">🏫</span></div><div><h4>Corona School Ikoyi</h4><small>Ikoyi, Lagos</small><p>Quality Primary School education in a vibrant learning community.</p></div><span class="go">→</span></div>
+        <div class="cc" data-k="lekki"><div class="photo" style="background:var(--pink)"><img src="img/c-lekki.jpg" alt="" onerror="this.remove()"><span class="emo">🏫</span></div><div><h4>Corona School Lekki</h4><small>Abijo, Lekki, Lagos</small><p>Early Years to Primary, plus the new Ibeju-Lekki Tech Hub.</p></div><span class="go">→</span></div>
+        <div class="cc" data-k="vi"><div class="photo" style="background:var(--mint)"><img src="img/c-vi.jpg" alt="" onerror="this.remove()"><span class="emo">🏫</span></div><div><h4>Corona School Victoria Island</h4><small>Victoria Island, Lagos</small><p>A vibrant learning community in the heart of Lagos.</p></div><span class="go">→</span></div>
+        <div class="cc" data-k="agbara"><div class="photo" style="background:var(--red)"><img src="img/c-agbara.jpg" alt="" onerror="this.remove()"><span class="emo">🏫</span></div><div><h4>Corona Secondary School Agbara</h4><small>Agbara, Ogun State</small><p>The only secondary school in Africa accredited by NEASC.</p></div><span class="go">→</span></div>
+      </div>
+      <div class="mapbox">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#CFEFF5"/>
+          <path d="M0 0H400V210C350 195 330 235 290 225C250 215 240 190 200 200C150 212 120 190 70 205C40 213 20 205 0 210Z" fill="#F3EAD3"/>
+          <path d="M0 210C20 205 40 213 70 205C120 190 150 212 200 200C240 190 250 215 290 225C330 235 350 195 400 210" fill="none" stroke="#fff" stroke-width="6" opacity=".8"/>
+          <path d="M120 120C170 110 230 140 300 120" stroke="#E6D9B8" stroke-width="3" fill="none" stroke-dasharray="6 8"/>
+          <g fill="#CFEFF5"><ellipse cx="260" cy="248" rx="70" ry="8" opacity=".7"/><ellipse cx="130" cy="268" rx="50" ry="6" opacity=".7"/></g>
+          <g id="pins"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVERS -->
+<section class="ach" id="results">
+  <div class="wrap">
+    <span class="pill sun" style="background:var(--sun)">Class of 2026</span>
+    <h2 class="display h2 sp" style="margin-top:18px">Our top <span class="hl">achievers.</span></h2>
+    <div class="acards">
+      <div class="ac tilt rv"><div class="k">British Council IELTS</div><div class="big" data-count="8.5" data-dec="1">0</div><div class="cap">Top band score · highest possible 9</div><div class="bars"><i style="--h:60%"></i><i style="--h:75%"></i><i style="--h:88%"></i><i style="--h:100%"></i></div></div>
+      <div class="ac tilt rv"><div class="k">UTME</div><div class="big" data-count="366">0</div><div class="cap">Top class score · multiple students above 300</div><div class="bars"><i style="--h:55%"></i><i style="--h:68%"></i><i style="--h:82%"></i><i style="--h:100%"></i></div></div>
+      <div class="ac tilt rv"><div class="k">SAT</div><div class="big" data-count="1510">0</div><div class="cap">Top class score · multiple students above 1300</div><div class="bars"><i style="--h:58%"></i><i style="--h:70%"></i><i style="--h:84%"></i><i style="--h:100%"></i></div></div>
+    </div>
+    <div class="ms rv">
+      <div><b data-count="158">0</b><span>Microsoft Innovative Experts</span></div>
+      <div><b data-count="187">0</b><span>Microsoft Certified Experts</span></div>
+      <div><span style="font-size:20px">We are a Microsoft Showcase / Incubator school group.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEYOND -->
+<section class="beyond">
+  <div class="wrap head" style="margin-bottom:34px"><div><span class="pill rv"><i></i>Beyond the classroom</span>
+    <h2 class="display h2 sp" style="margin-top:18px">Where kids<br><span style="color:var(--red)">come alive.</span></h2></div>
+    <p class="lead rv">From tag rugby to Model UN — hover the chips, there is a club for every curious kid.</p></div>
+  <div class="mqrow mq"><div class="track" id="m1"></div></div>
+  <div class="mqrow mq rev"><div class="track" id="m2"></div></div>
+  <div class="wrap rugby">
+    <div class="card tilt rv" style="background:var(--ink);color:#fff"><div class="big hl" style="color:var(--sun)">4×</div><p>Winner of the Tag-Rugby trophy in Lagos State since its inception — Corona School Gbagada.</p></div>
+    <div class="card tilt rv" style="background:var(--mint)"><div class="big">14</div><p>Medals at the MTN Champs Season 4 Grand Finale — Best Overall School in the U17 category.</p></div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners">
+  <div class="wrap">
+    <div style="text-align:center"><span class="pill rv"><i></i>Partners &amp; accreditation</span><h2 class="display h2 sp" style="margin-top:18px">Trusted by the <span style="color:var(--red)">best in the world.</span></h2></div>
+    <div class="logos">
+      <div class="lg rv"><div><b>CIE</b>Cambridge International</div></div>
+      <div class="lg rv"><div><b>IPC</b>International Primary Curriculum</div></div>
+      <div class="lg rv"><div><b>AISA</b>Int'l Schools in Africa</div></div>
+      <div class="lg rv"><div><b>AISEN</b>Int'l School Educators of Nigeria</div></div>
+      <div class="lg rv"><div><b>BC</b>British Council</div></div>
+      <div class="lg rv"><div><b>APEN</b>Private Educators in Nigeria</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="stories">
+  <div class="wrap head"><div><span class="pill mint">Kind words</span><h2 class="display h2" style="margin-top:18px">Don't take <span style="color:#fff">our word</span> for it.</h2><p class="lead" style="margin:16px auto 0;color:var(--ink2)">Listen to what satisfied parents say about us.</p></div></div>
+  <div class="notes" id="notes">
+    <div class="note" style="--c:var(--pink)"><div class="vid"><div class="ph"></div><div class="play"></div></div><h4>Proud Parent moments</h4><small>Corona Schools · Parent story</small></div>
+    <div class="note" style="--c:var(--mint)"><div class="vid"><div class="ph"></div><div class="play"></div></div><h4>How we moved to Nigeria</h4><small>Corona Schools · Parent story</small></div>
+    <div class="note" style="--c:var(--sun)"><div class="vid"><div class="ph"></div><div class="play"></div></div><h4>I made the best decision</h4><small>Corona Schools · Parent story</small></div>
+    <div class="note" style="--c:#FF7A3D"><div class="vid"><div class="ph"></div><div class="play"></div></div><h4>3 things I love about Corona</h4><small>Corona Schools · Parent story</small></div>
+    <div class="note" style="--c:var(--pink)"><div class="vid"><div class="ph"></div><div class="play"></div></div><h4>From Proud Parent to…</h4><small>Corona Schools · Parent story</small></div>
+    <div class="note" style="--c:var(--mint)"><div class="vid"><div class="ph"></div><div class="play"></div></div><h4>Raising well-rounded children</h4><small>Corona Schools · Parent story</small></div>
+  </div>
+  <div class="press rv"><span>PM NEWS</span><span>The Sun</span><span>Legit</span><span>CHANNELS</span><span>CNN</span><span>BusinessDay</span></div>
+</section>
+
+<!-- NEWS -->
+<section class="news" id="news">
+  <div class="wrap">
+    <div class="head"><div><span class="pill rv"><i></i>Top news</span><h2 class="display h2 sp" style="margin-top:18px">What's <span style="color:var(--red)">happening.</span></h2></div></div>
+    <div class="ng">
+      <a class="nc rv"><div class="photo" style="--c:var(--sun)"><span class="emo">🎓</span></div><div class="b"><span class="t">EVENTS</span><h4>Corona Schools Summer School 2026: From Vision to Action</h4><p>Staff came together for professional development and collaborative learning ahead of the new academic year.</p><time>08 Oct 2026</time></div></a>
+      <a class="nc rv"><div class="photo" style="--c:var(--lilac)"><span class="emo">🎉</span></div><div class="b"><span class="t">EVENTS</span><h4>CSS Agbara Class of 2026 Graduation Ceremony</h4><p>“Shaped by Diversity, Defined by Distinction.” A celebration of resilience, unity and achievement.</p><time>27 Jul 2026</time></div></a>
+      <a class="nc rv"><div class="photo" style="--c:var(--mint)"><span class="emo">💻</span></div><div class="b"><span class="t">EVENTS</span><h4>Corona Schools Unveils Tech Hub, a Historic Milestone</h4><p>A state-of-the-art Tech Hub at the Ibeju-Lekki campus — the Alumni Association's 70th Anniversary Legacy Project.</p><time>17 Jun 2026</time></div></a>
+      <a class="nc rv"><div class="photo" style="--c:var(--pink)"><span class="emo">🤖</span></div><div class="b"><span class="t">EVENTS</span><h4>Corona Schools Prepares for Eurobot Junior Finals 2026</h4><p>Team Alpha and Team Beta get ready after a remarkable MTN Champs performance and a ₦2,000,000 grant.</p><time>20 May 2026</time></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="adm" id="admissions">
+  <div class="masc float" data-par="22" style="right:5%;top:60px;width:110px" data-m="flame" data-c="#FFC62E"></div>
+  <div class="wrap adm-g">
+    <div>
+      <span class="pill mint" style="background:var(--mint);color:var(--ink)">Admissions 2026/27</span>
+      <h2 class="display h2 sp" style="margin-top:18px">Because your child <span class="hl">deserves</span> quality education.</h2>
+      <p class="lead" style="color:rgba(255,255,255,.7);margin-top:18px">We run a revolving admission cycle for all classes. Entrance examination registration for Year 7–11, Boarding &amp; Day School, is ongoing.</p>
+      <div class="steps">
+        <div class="st rv"><b>1</b><div><h4>Request the form</h4><p>Tell us about your child and the campus you prefer.</p></div></div>
+        <div class="st rv"><b>2</b><div><h4>Meet the team</h4><p>Tour the school, see the classrooms in action and ask anything.</p></div></div>
+        <div class="st rv"><b>3</b><div><h4>Join the success</h4><p>Sit the entrance exam and begin your child's odyssey.</p></div></div>
+      </div>
+    </div>
+    <form class="form rv" id="form">
+      <h3>Request admission form</h3><p style="color:var(--mute)">We respond within 1–2 business days via email.</p>
+      <div class="fr">
+        <label class="f">Your name<input required placeholder="Full name"></label>
+        <label class="f">Email<input type="email" required placeholder="you@email.com"></label>
+        <label class="f">Phone<input placeholder="+234 …"></label>
+        <label class="f">Entry level<select required><option value="">Choose a level</option><option>Early Years</option><option>Primary</option><option>Year 7–11</option></select></label>
+        <label class="f full">Preferred campus<select><option>Any campus</option><option>Gbagada</option><option>Ikoyi</option><option>Lekki</option><option>Victoria Island</option><option>Agbara</option></select></label>
+        <label class="f full">Anything we should know?<textarea rows="3" placeholder="Questions, boarding or day, start date…"></textarea></label>
+      </div>
+      <button class="btn" data-mag>Request admission form <span class="dot">↗</span></button>
+      <div class="ok" id="ok"><div><div class="display">Thank you!</div><p style="font-weight:700;font-size:18px">Your journey has begun. We'll be in touch shortly.</p></div></div>
+    </form>
+  </div>
+</section>
+<canvas id="conf"></canvas>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a href="#top" class="logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#D3001B" stroke-width="2.5"/><path d="M21 8c3 4 6 7 3 12-1 2-3 3-3 5 4-1 7-4 7-8 3 4 2 11-4 14-6 3-13-1-12-8 .5-4 4-5 5-9 1 2 1 4 3 5-1-4 0-7 1-11z" fill="#D3001B"/></svg><span>Corona Schools<small>Trust Council</small></span></a>
+        <p style="color:var(--mute);margin-top:16px;max-width:34ch">Setting the standard for the best schools in Lagos, Nigeria. World-class in all facets of our operations.</p>
+        <div class="soc"><a href="#">f</a><a href="#">in</a><a href="#">ig</a><a href="#">▶</a></div></div>
+      <div><h5>Our schools</h5><ul><li><a href="#">Corona Day Nursery Ikoyi</a></li><li><a href="#">Corona School Gbagada</a></li><li><a href="#">Corona School Ikoyi</a></li><li><a href="#">Corona School Lekki</a></li><li><a href="#">Corona School Victoria Island</a></li><li><a href="#">Corona Day Secondary Lekki</a></li><li><a href="#">Corona Secondary Agbara</a></li><li><a href="#">College of Education Apapa</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li>Central Office: No. 72 Raymond Njoku, Ikoyi, Lagos</li><li><a href="tel:+2349031110555">+234-903-111-0555</a></li><li><a href="tel:+2349060004651">+234-906-000-4651-2</a></li><li><a href="mailto:info@coronaschools.org">info@coronaschools.org</a></li></ul></div>
+      <div><h5>Explore</h5><ul><li><a href="#">TechHub</a></li><li><a href="#">Alumni</a></li><li><a href="#">Careers</a></li><li><a href="#">Summer Camp</a></li><li><a href="#">SEN Centre</a></li><li><a href="#">Online Shop</a></li><li><a href="#">Privacy Notice</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Corona Schools' Trust Council. All rights reserved.</span><span>NDPA compliant · Your data is safe with us</span></div>
+  </div>
+  <div class="fm" id="fm"><div class="masc" data-m="flame" data-c="#FFC62E"></div><div class="masc" data-m="arch" data-c="#FFA3DA"></div><div class="masc" data-m="sq" data-c="#C6EE6B"></div><div class="masc" data-m="dome" data-c="#8E86FF"></div></div>
+  <div class="bigword" id="bw">corona</div>
+</footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* mascots with eyes that follow the cursor */
+function mascot(t,c){
+  const eyes=(x1,x2,y)=>`<g class="eyes"><circle cx="${x1}" cy="${y}" r="9" fill="#fff"/><circle cx="${x2}" cy="${y}" r="9" fill="#fff"/><circle class="pup" cx="${x1}" cy="${y}" r="4.6" fill="#17122E"/><circle class="pup" cx="${x2}" cy="${y}" r="4.6" fill="#17122E"/></g><path d="M${x1+4} ${y+15}q${(x2-x1)/2-4} 14 ${(x2-x1)-8} 0" stroke="#17122E" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="${x1-8}" cy="${y+12}" r="5" fill="#FF8FB8" opacity=".7"/><circle cx="${x2+8}" cy="${y+12}" r="5" fill="#FF8FB8" opacity=".7"/>`;
+  const sh={
+    flame:`<path d="M52 6C60 24 90 38 86 68c-3 22-20 32-38 30C26 96 12 80 14 60c1-14 12-20 16-32 5 7 6 12 12 16-3-14 2-28 10-38z" fill="${c}"/>${eyes(38,62,66)}`,
+    arch:`<path d="M10 100V54C10 28 28 10 50 10s40 18 40 44v46z" fill="${c}"/><path d="M10 100h80v-8H10z" fill="rgba(0,0,0,.12)"/>${eyes(34,66,54)}`,
+    sq:`<rect x="8" y="8" width="84" height="84" rx="26" fill="${c}" transform="rotate(-6 50 50)"/>${eyes(34,66,46)}`,
+    dome:`<path d="M6 92C6 48 26 14 50 14s44 34 44 78z" fill="${c}"/>${eyes(34,66,58)}`
+  };
+  return `<svg viewBox="0 0 100 104">${sh[t]}</svg>`;
+}
+$$('[data-m]').forEach(e=>e.innerHTML=mascot(e.dataset.m,e.dataset.c));
+
+/* preloader */
+const pn=$('#pn');let n=0;const t0=performance.now();
+(function tick(now){const p=clamp((now-t0)/1900,0,1);n=Math.round(70*(1-Math.pow(1-p,3)));pn.textContent=n;
+  if(p<1)requestAnimationFrame(tick);else{setTimeout(()=>{$('#pre').classList.add('go');document.body.classList.remove('loading');document.body.classList.add('go');setTimeout(()=>$('#pre').classList.add('gone'),1300)},250)}})(t0);
+
+/* ribbon + chip marquees */
+const rb=['Seven decades of impact','8 schools','35,000+ alumni','NEASC accredited','Microsoft Showcase schools','Montessori to A-Level'];
+$('#rib').innerHTML=[...rb,...rb].map(x=>`<span>${x}</span>`).join('');
+const c1=['Music','Taekwondo','Athletics','Ballet','Golf','Cheerleading','Dance','Basketball','Jolly Phonics','Hausa','Igbo','Yoruba','Drama','French'];
+const c2=['Chess','STEAM','Go Techy (Animation)','ICT','Public Speaking & Debating','Cooking Club','Model United Nations','Elocution',"Young Writer's Workshop",'Brownies','German','Tag Rugby','Football','Reading'];
+const cols=['#FFC62E','#C6EE6B','#FFA3DA','#8E86FF','#fff','#FF7A3D'];
+const mk=(a)=>[...a,...a].map((x,i)=>`<span><span class="chip" style="background:${cols[i%6]};${cols[i%6]==='#8E86FF'?'':''}">${x}</span></span>`).join('');
+$('#m1').innerHTML=mk(c1);$('#m2').innerHTML=mk(c2);
+
+/* split headings */
+$$('.sp').forEach(el=>{const walk=(node)=>{[...node.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const o=document.createElement('span');o.className='w';o.innerHTML='<span>'+w+'</span>';f.append(o)});ch.replaceWith(f)}else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(el);$$('.w>span',el).forEach((s,i)=>s.style.transitionDelay=i*60+'ms')});
+
+/* reveal + counters */
+function count(el){const to=parseFloat(el.dataset.count),d=+el.dataset.dec||0,s=performance.now();(function f(now){const p=clamp((now-s)/1800,0,1);el.textContent=(to*(1-Math.pow(1-p,4))).toFixed(d);if(p<1)requestAnimationFrame(f)})(s)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(count);if(e.target.dataset.count)count(e.target);io.unobserve(e.target)}}),{threshold:.18});
+$$('.rv,.sp').forEach(e=>io.observe(e));
+
+/* cursor */
+const cur=$('#cur'),dot=$('#curdot');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function loop(){cx=lerp(cx,mx,.18);cy=lerp(cy,my,.18);cur.style.left=cx+'px';cur.style.top=cy+'px';
+  /* eyes */ $$('.masc').forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const ox=r.left+r.width/2,oy=r.top+r.height/2,a=Math.atan2(my-oy,mx-ox),d=3;m.querySelectorAll('.pup').forEach(p=>p.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`)});
+  requestAnimationFrame(loop)})();
+$$('a,button,.tab,.cc,.note,.pin').forEach(e=>{e.addEventListener('mouseenter',()=>cur.classList.add('sm'));e.addEventListener('mouseleave',()=>cur.classList.remove('sm'))});
+$$('.note').forEach(e=>{e.addEventListener('mouseenter',()=>{cur.classList.remove('sm');cur.classList.add('big');cur.textContent='Play'});e.addEventListener('mouseleave',()=>{cur.classList.remove('big');cur.textContent=''})});
+
+/* magnetic buttons */
+$$('[data-mag]').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+
+/* 3D tilt */
+$$('.tilt').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(8px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+/* hero parallax on mouse */
+addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$$('[data-par]').forEach(el=>{const k=+el.dataset.par;el.style.translate=`${x*k*2}px ${y*k*2}px`})});
+
+/* scroll-driven */
+const bar=$('#bar'),nav=$('#nav'),stack=$$('#stack .pc'),jr=$('#journey'),jt=$('#jtrack'),jf=$('#jfill'),jw=$('#jwalk'),bw=$('#bw'),hc=$('#heroCard');let lastY=0;
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(y/h*100)+'%';
+  nav.classList.toggle('hide',y>lastY&&y>300);lastY=y;
+  /* stack scale */
+  stack.forEach((c,i)=>{const nx=stack[i+1];if(!nx)return;const r=nx.getBoundingClientRect(),p=clamp(1-(r.top-(parseFloat(getComputedStyle(nx).top)))/380,0,1);c.style.transform=`scale(${1-p*.06})`;c.style.filter=`brightness(${1-p*.12})`});
+  /* journey */
+  const r=jr.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight),0,1),max=jt.scrollWidth-innerWidth+innerWidth*.06;
+  jt.style.transform=`translateX(${-p*max}px)`;jf.style.width=p*100+'%';jw.style.left=p*100+'%';
+  /* hero shrink */
+  const hp=clamp(y/innerHeight,0,1);hc.style.transform=`scale(${1-hp*.05})`;hc.style.borderRadius=56+hp*20+'px';
+  /* footer word */
+  const fr=bw.getBoundingClientRect();bw.style.transform=`translateY(${clamp((fr.top-innerHeight)*.05,-60,0)}px)`;
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* campus map */
+const P={gbagada:[205,95,'Gbagada'],ikoyi:[255,150,'Ikoyi'],lekki:[330,175,'Lekki'],vi:[285,185,'V.I.'],agbara:[75,120,'Agbara']};
+$('#pins').innerHTML=Object.entries(P).map(([k,[x,y,l]])=>`<g class="pin" data-k="${k}" transform="translate(${x} ${y})"><circle class="pulse" r="8" fill="#D3001B"/><g class="head"><path d="M0 0C-12-12-14-26 0-30 14-26 12-12 0 0z" fill="#D3001B"/><circle cy="-20" r="5" fill="#fff"/></g><text x="12" y="-14">${l}</text></g>`).join('');
+const pins=$$('.pin'),cards=$$('.cc');
+function filt(f){$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.f===f));cards.forEach(c=>{c.classList.toggle('off',f!=='all'&&c.dataset.k!==f);c.classList.remove('hot')});pins.forEach(p=>{p.classList.toggle('on',f!=='all'&&p.dataset.k===f);p.classList.toggle('dim',f!=='all'&&p.dataset.k!==f)})}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>filt(t.dataset.f)));
+pins.forEach(p=>p.addEventListener('click',()=>filt(p.dataset.k)));
+cards.forEach(c=>{c.addEventListener('mouseenter',()=>{pins.forEach(p=>p.classList.toggle('on',p.dataset.k===c.dataset.k));c.classList.add('hot')});c.addEventListener('mouseleave',()=>{c.classList.remove('hot');const a=$('.tab.on').dataset.f;pins.forEach(p=>p.classList.toggle('on',a!=='all'&&p.dataset.k===a))})});
+
+/* stories drag scroll */
+const nt=$('#notes');let dn=false,sx,sl;nt.addEventListener('mousedown',e=>{dn=true;sx=e.pageX;sl=nt.scrollLeft;nt.style.scrollSnapType='none'});addEventListener('mouseup',()=>{dn=false;nt.style.scrollSnapType=''});nt.addEventListener('mousemove',e=>{if(dn)nt.scrollLeft=sl-(e.pageX-sx)});
+
+/* confetti + form */
+const cv=$('#conf'),cg=cv.getContext('2d');let parts=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function boom(x,y){const cl=['#D3001B','#FFC62E','#8E86FF','#C6EE6B','#FFA3DA'];for(let i=0;i<150;i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*10;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:4+Math.random()*7,c:cl[i%5],rot:Math.random()*6,life:1})}if(parts.length===150)run()}
+function run(){cg.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.3;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.rot+=.15;p.life-=.008;cg.save();cg.translate(p.x,p.y);cg.rotate(p.rot);cg.globalAlpha=Math.max(p.life,0);cg.fillStyle=p.c;cg.fillRect(-p.r,-p.r/2,p.r*2,p.r);cg.restore()});parts=parts.filter(p=>p.life>0&&p.y<cv.height+50);if(parts.length)requestAnimationFrame(run)}
+$('#form').addEventListener('submit',e=>{e.preventDefault();const r=$('#ok').getBoundingClientRect();$('#ok').classList.add('show');boom(r.left+r.width/2,r.top+r.height/2)});
+})();
+</script>
+</body>
+</html>
