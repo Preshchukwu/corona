@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Figtree',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{font-family:'Figtree',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
 body.loading{overflow:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -294,6 +294,56 @@ footer li a{background:linear-gradient(var(--red),var(--red)) 0 100%/0 2px no-re
 .concept{position:fixed;left:16px;bottom:16px;z-index:80;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:9px 16px;border-radius:99px;display:flex;gap:8px;align-items:center}
 .concept i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:pulse2 1.6s infinite}@keyframes pulse2{50%{opacity:.2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.sp .w>span{opacity:1;transform:none}}
+/* ===== MOBILE FIXES ===== */
+html,body{overflow-x:clip;max-width:100%}
+@media(hover:none){.cc:hover,.cc.hot{transform:none}.arch:hover{transform:none!important}.note:hover{transform:none}}
+@media(max-width:900px){
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fg{grid-template-columns:minmax(0,1fr);gap:34px}
+  .fg>*{min-width:0}
+  .bento>*,.acards>*,.cmap>*,.prom-grid>*,.adm-g>*{min-width:0}
+}
+@media(max-width:700px){
+  .wrap{padding:0 20px}
+  nav{top:10px;width:calc(100% - 20px);padding:6px 6px 6px 14px}
+  .logo{font-size:15px;gap:8px}.logo svg{width:30px;height:30px}.logo small{font-size:9px}
+  .btn.sm{padding:8px 8px 8px 16px;font-size:14px;gap:8px}.btn.sm .dot{width:28px;height:28px}
+  .hero{padding:80px 10px 0}
+  .hero-card{padding:70px 16px 0;border-radius:36px}
+  .hero-card .masc,.adm .masc{display:none}
+  .badge{font-size:12.5px;padding:8px 14px;margin-bottom:20px;max-width:100%;text-align:center}
+  .hero h1{font-size:clamp(64px,19vw,110px)}
+  .hero p.sub{margin:18px auto 26px}
+  .cta-row .btn{width:100%;justify-content:space-between}
+  .trust{gap:8px 18px;font-size:13px}
+  .arches{gap:8px;margin-top:44px;padding:0}
+  .arch{width:calc((100% - 24px)/4)}
+  .arch:nth-child(1){height:140px}.arch:nth-child(2){height:190px}.arch:nth-child(3){height:150px}.arch:nth-child(4){height:200px}
+  .ribbon{margin-top:-18px;padding:14px 0}
+  .stats{padding:100px 0 50px}.campus,.beyond,.news{padding-top:90px}
+  .card{padding:26px}.s1{min-height:300px}
+  .prom{padding:40px 0 70px}.pc{padding:28px;min-height:0}.pc .n{font-size:64px}
+  /* journey */
+  .jr{margin:0 10px;border-radius:36px}
+  .jr-stick{height:100svh;justify-content:flex-start;padding-top:86px}
+  .jr-head{margin-bottom:18px}.jr-head .h2{font-size:clamp(38px,11vw,52px)}
+  .jp{flex-basis:78vw;min-height:0;padding:24px;border-radius:30px}
+  .jp .yr{font-size:52px}.jp h3{font-size:24px}.jp p{font-size:15px}
+  .jp .photo{height:90px;margin-top:14px}
+  .jpath{margin-top:40px}.jhint{margin-top:30px}
+  /* campus */
+  .cc{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px}
+  .cc .photo{grid-column:1/-1;aspect-ratio:16/8;width:100%}
+  .cc h4{font-size:18px}
+  .mapbox{aspect-ratio:1/1;border-radius:30px}
+  .ach,.stories,.adm{margin-left:10px;margin-right:10px;border-radius:36px}
+  .ach{padding:80px 0}.stories{padding:80px 0}.adm{padding:80px 0}
+  .ms div{min-width:0;flex-basis:100%}
+  .press{gap:22px;font-size:26px}
+  .form{padding:26px 22px}.form h3{font-size:28px}
+  .rugby .card{min-height:220px}
+  .copy{flex-direction:column}
+}
 </style>
 </head>
 <body class="loading">
